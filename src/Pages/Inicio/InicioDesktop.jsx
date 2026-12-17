@@ -6,6 +6,7 @@ import { Link, navegar } from '../../lib/router.jsx'
 import { useDados } from '../../context/DadosContext.jsx'
 import { contarPorEtapa } from '../../Services/coletaService'
 import { dataCurta, dataHora, nomePonto, pad2 } from '../../lib/format'
+import PaginaPontos from '../Mapa/PaginaPontos.jsx'
 
 export default function InicioDesktop() {
   const { coletas, pontos, eventos } = useDados()
@@ -73,7 +74,9 @@ export default function InicioDesktop() {
 
         <section className="cartao inicio-desk__mapa">
           <h2>Pontos de coleta</h2>
+          <Link to="/pontos" className="link-seta">
           <div className="inicio-desk__mapa-quadro"><MapaPontos pontos={pontos} compacto /></div>
+          </Link>
         </section>
 
         <section className="cartao inicio-desk__etapas">
